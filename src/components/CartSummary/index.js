@@ -1,3 +1,5 @@
+import CartContext from '../../context/CartContext'
+
 const CartSummary = () => (
   <CartContext.Consumer>
     {value => {
@@ -5,13 +7,10 @@ const CartSummary = () => (
 
       const totalCost = cartList.reduce(
         (acc, item) => acc + item.price * item.quantity,
-        0
+        0,
       )
 
-      const itemsCount = cartList.reduce(
-        (acc, item) => acc + item.quantity,
-        0
-      )
+      const itemsCount = cartList.reduce((acc, item) => acc + item.quantity, 0)
 
       return (
         <div className="cart-summary">
@@ -29,3 +28,5 @@ const CartSummary = () => (
     }}
   </CartContext.Consumer>
 )
+
+export default CartSummary
